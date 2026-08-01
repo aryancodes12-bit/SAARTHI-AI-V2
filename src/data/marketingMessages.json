@@ -1,0 +1,357 @@
+{
+  "baseUrl": "https://saarthi-ai-mu.vercel.app",
+
+  "triggers": {
+    "day3": {
+      "family_unprotected": {
+        "email": {
+          "subject": "{{firstName}}, your household has {{dependents}} dependents and zero active cover",
+          "body": "Namaste {{firstName}}! 🙏\n\nYour profile shows {{dependents}} {{dependentsLabel}} and no active policy yet — that's the single biggest gap our AI flags.\n\nFor a household your size, the two things worth 5 minutes today:\n• Term life cover sized to {{dependentsLabel2}}\n• Health cover to absorb a hospitalisation without touching savings\n\n👉 See your numbers: {{baseUrl}}/calculator\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: {{dependents}} dependents, zero cover. Our AI has a protection plan ready: {{baseUrl}}/calculator Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nOur AI flagged a gap: {{dependents}} {{dependentsLabel}} and zero active policies.\n\nTwo things to check today:\n• Term life cover for {{dependentsLabel2}}\n• Health cover for emergencies\n\n👉 {{baseUrl}}/calculator\n\nTeam SaarthiAI 🛡️"
+      },
+      "partial_gap_life": {
+        "email": {
+          "subject": "{{firstName}}, your life cover is set — health is still open",
+          "body": "Namaste {{firstName}}! 🙏\n\nGood news: you already have life cover in place. One gap remains — health.\n\nA single hospitalisation averages ₹3–15L in India; without health cover that comes straight out of savings your life policy was meant to protect.\n\n👉 Close the gap: {{baseUrl}}/calculator?category=health\n\nTeam SaarthiAI"
+        },
+        "sms": "SAARTHI AI: Life cover active, health gap open. Hospital bills avg ₹3-15L. Close the gap: {{baseUrl}}/calculator?category=health Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nGood news — your life cover is set! One gap remains: health.\n\nA single hospitalisation averages ₹3–15L. Without health cover, that comes from savings.\n\n👉 Close the gap: {{baseUrl}}/calculator?category=health\n\nTeam SaarthiAI"
+      },
+      "partial_gap_health": {
+        "email": {
+          "subject": "{{firstName}}, your health cover is set — life cover is still open",
+          "body": "Namaste {{firstName}}! 🙏\n\nGreat — you have health cover! One gap remains: term life cover for your {{dependents}} {{dependentsLabel}}.\n\nWhy term life matters now:\n• Provides ₹1Cr+ financial security for your family\n• Covers education, mortgage, and future expenses\n• Just ₹490/month for ₹1 Crore coverage\n\n👉 Close the life gap: {{baseUrl}}/calculator?category=life\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: Health cover active, life gap open. ₹1Cr cover from ₹490/mo: {{baseUrl}}/calculator?category=life Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nYou have health cover — excellent! But term life is still missing for your {{dependents}} {{dependentsLabel}}.\n\n₹1Cr+ protection at ₹490/month.\n\n👉 {{baseUrl}}/calculator?category=life\n\nTeam SaarthiAI 🛡️"
+      },
+      "covered": {
+        "email": {
+          "subject": "{{firstName}}, quick check — is your cover still enough?",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou're already covered — nice. Worth a 2-minute check: has anything changed since you bought your policy (income, dependents, a big purchase)?\n\nIf not, no action needed. If yes, your AI advisor can re-run your numbers in seconds.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI"
+        },
+        "sms": "SAARTHI AI: Your coverage looks solid. Any life changes? Quick review: {{baseUrl}}/chat Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nYou're covered — smart move! Has anything changed recently?\n\nIncome, dependents, or a big purchase can shift your needs.\n\n👉 Quick check: {{baseUrl}}/chat\n\nTeam SaarthiAI"
+      },
+      "young_unprotected": {
+        "email": {
+          "subject": "{{firstName}}, your personalised insurance plan is waiting",
+          "body": "Namaste {{firstName}}! 🙏\n\nOur AI has a starter recommendation ready based on your profile — no dependents yet, so this is about locking in low premiums while you're young, not urgent family protection.\n\n👉 {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: Your personalised plan is ready. Lock in low premiums while young: {{baseUrl}}/ Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nOur AI has a starter plan ready for you — no dependents means low premiums now.\n\nLock in protection while you're young.\n\n👉 {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+      }
+    },
+
+    "day7": {
+      "family_unprotected": {
+        "email": {
+          "subject": "{{firstName}}, time is running out on protection",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou're in the 7-day zone with {{dependents}} {{dependentsLabel}} and zero cover. Every day matters.\n\nFor your household size, the urgency is real:\n• Life cover for {{dependentsLabel2}} (₹50L+ recommended)\n• Health cover for unexpected hospital bills\n\n👉 Act before the month ends: {{baseUrl}}/calculator?segment=urgent\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI URGENT: {{dependents}} dependents, zero cover. Act now: {{baseUrl}}/calculator?segment=urgent Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\n7 days in with {{dependents}} {{dependentsLabel}} and zero cover. Every day matters.\n\n• Life cover: ₹50L+ recommended\n• Health cover for hospital bills\n\n👉 {{baseUrl}}/calculator?segment=urgent\n\nTeam SaarthiAI 🛡️"
+      },
+      "partial_gap_life": {
+        "email": {
+          "subject": "{{firstName}}, protect your family now with life cover",
+          "body": "Namaste {{firstName}}! 🙏\n\nGood news: you have health cover! One gap remains — term life cover for your {{dependents}} {{dependentsLabel}}.\n\nWhy term life is crucial right now:\n• Provides ₹1Cr+ financial security for your family\n• Covers education, mortgage, and future expenses\n• Just ₹490/month for ₹1 Crore coverage with SaarthiAI\n\n👉 Close the life gap: {{baseUrl}}/calculator?category=life\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: Health ✓ Life ✗. ₹1Cr cover for {{dependents}} {{dependentsLabel}} from ₹490/mo: {{baseUrl}}/calculator?category=life Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nYou have health cover — good! But term life is missing for your {{dependents}} {{dependentsLabel}}.\n\n₹1Cr+ at ₹490/month.\n\n👉 {{baseUrl}}/calculator?category=life\n\nTeam SaarthiAI 🛡️"
+      },
+      "partial_gap_health": {
+        "email": {
+          "subject": "{{firstName}}, your life cover is set — focus on health",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou have life cover and we're thrilled! But health is still your active gap.\n\nIndia's medical inflation hits 14% yearly. A single ICU stay costs ₹15 Lakhs on average.\n\nYour AI advisor has a health plan tailored to your profile:\n• Coverage up to ₹10 Lakhs\n• Cashless at 10,000+ hospitals\n• No co-payment if under 45\n\n👉 Choose your health cover: {{baseUrl}}/calculator?category=health\n\nTeam SaarthiAI"
+        },
+        "sms": "SAARTHI AI: Life ✓ Health ✗. ICU avg ₹15L. Health plan from ₹299/mo: {{baseUrl}}/calculator?category=health Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nLife cover set! But health is still open.\n\nIndia's medical inflation: 14%/year. Single ICU stay: ₹15L avg.\n\nHealth plan: ₹299/month, 10,000+ hospitals.\n\n👉 {{baseUrl}}/calculator?category=health\n\nTeam SaarthiAI"
+      },
+      "covered": {
+        "email": {
+          "subject": "{{firstName}}, are you optimizing your existing coverage?",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou're covered — smart move! But is your coverage still optimal?\n\nLife changes: income, family size, new assets.\nOur AI can re-run your entire insurance strategy in seconds and find better options if they exist.\n\n👉 Quick optimization check: {{baseUrl}}/chat\n\nTeam SaarthiAI"
+        },
+        "sms": "SAARTHI AI: Coverage check — any changes? Our AI can optimize your plan: {{baseUrl}}/chat Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nYou're covered — smart! But is it still optimal?\n\nIncome, family, assets — things change.\nOur AI can re-run your strategy in seconds.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI"
+      },
+      "young_unprotected": {
+        "email": {
+          "subject": "{{firstName}}, you're young — lock in those low premiums now",
+          "body": "Namaste {{firstName}}! 🙏\n\nSmart thinking! Your AI advisor has a starter plan that locks in low premiums while you're young and healthy.\n\nFor your profile with no dependents, this is about:\n• Maximum coverage at minimum cost\n• Flexibility to upgrade later as your family grows\n• Peace of mind at ₹290/month for ₹50L term cover\n\n👉 Your starter plan: {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: ₹50L term cover from ₹290/mo. Lock in low premiums now: {{baseUrl}}/ Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nYoung and healthy — perfect timing!\n\n₹50L cover at ₹290/month. Lock in low premiums now.\n\n👉 {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+      }
+    },
+
+    "day14": {
+      "family_unprotected": {
+        "email": {
+          "subject": "{{firstName}}, 14 days without protection is too long",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou've had 14 days to explore SaarthiAI and you have {{dependents}} {{dependentsLabel}} waiting for protection. This is urgent.\n\nOur AI urgency score is high. Here's what we recommend immediately:\n• ₹50L+ term life cover for your family\n• Health cover for hospital expenses\n• Consider critical illness rider given family responsibilities\n\n👉 Critical action needed now: {{baseUrl}}/calculator?segment=urgent\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI URGENT: 14 days, {{dependents}} dependents, zero cover. Act now: {{baseUrl}}/calculator?segment=urgent Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\n14 days without protection — your {{dependents}} {{dependentsLabel}} are waiting.\n\nUrgent:\n• ₹50L+ term life\n• Health cover\n• Critical illness rider\n\n👉 {{baseUrl}}/calculator?segment=urgent\n\nTeam SaarthiAI 🛡️"
+      },
+      "partial_gap_life": {
+        "email": {
+          "subject": "{{firstName}}, time to protect your family now",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou have health cover — good foundation! But your term life cover is still missing for your {{dependents}} {{dependentsLabel}}.\n\n14 days in, and your family is more vulnerable than ever. Term life cover provides:\n• ₹1Cr+ protection for your family's future\n• Education fund for your child\n• Mortgage/loan protection\n\n👉 Get your life cover: {{baseUrl}}/calculator?category=life\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: 14 days without life cover. ₹1Cr for {{dependents}} {{dependentsLabel}} from ₹490/mo: {{baseUrl}}/calculator?category=life Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nHealth cover ✓ Life cover ✗ — 14 days in.\n\nYour {{dependents}} {{dependentsLabel}} need ₹1Cr+ protection.\n\n👉 {{baseUrl}}/calculator?category=life\n\nTeam SaarthiAI 🛡️"
+      },
+      "partial_gap_health": {
+        "email": {
+          "subject": "{{firstName}}, focus on health protection",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou're covered for life — excellent! But health is still your gap.\n\nAt 14 days in, the urgency is real. Medical costs are rising, and you need comprehensive protection.\n\nYour AI has a health plan perfectly suited:\n• Coverage: ₹10 Lakhs starting at ₹299/month\n• No co-payment under 45\n• 10,000+ cashless hospitals\n\n👉 Health cover ready: {{baseUrl}}/calculator?category=health\n\nTeam SaarthiAI"
+        },
+        "sms": "SAARTHI AI: 14 days, health gap still open. ₹10L cover from ₹299/mo: {{baseUrl}}/calculator?category=health Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nLife cover ✓ Health gap still open — 14 days in.\n\n₹10L health cover from ₹299/month. 10,000+ hospitals.\n\n👉 {{baseUrl}}/calculator?category=health\n\nTeam SaarthiAI"
+      },
+      "covered": {
+        "email": {
+          "subject": "{{firstName}}, week 2 check — any changes to your coverage needs?",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou're well-covered — great job! But life changes fast.\n\nHas anything changed since your policy?\n• Income increase? Consider upgrading coverage\n• New dependents? Need more protection\n• New assets? Additional riders might help\n\nOur AI will compare your current plan against 50+ options instantly.\n\n👉 Policy review: {{baseUrl}}/chat\n\nTeam SaarthiAI"
+        },
+        "sms": "SAARTHI AI: Week 2 — coverage review time. Compare against 50+ options: {{baseUrl}}/chat Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nWell-covered — great! But life changes fast.\n\nIncome up? New dependents? New assets?\nOur AI compares 50+ options instantly.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI"
+      },
+      "young_unprotected": {
+        "email": {
+          "subject": "{{firstName}}, 2 weeks in — start your protection journey now",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou're young and smart to start planning early!\n\nYour AI advisor has the perfect starter plan:\n• ₹50L term cover at ₹290/month\n• No medical tests needed\n• Upgradeable as your life progresses\n\nThis is about locking in protection while rates are low.\n\n👉 Start now: {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: 2 weeks in. ₹50L cover at ₹290/mo — lock in low rates: {{baseUrl}}/ Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\n2 weeks in — smart start!\n\n₹50L term cover at ₹290/month. No medical tests.\nUpgrade anytime.\n\n👉 {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+      }
+    },
+
+    "inactivity": {
+      "family_unprotected": {
+        "email": {
+          "subject": "{{firstName}}, we've been waiting for your family's protection",
+          "body": "Namaste {{firstName}}! 🙏\n\nWe noticed you haven't visited in a week, and with {{dependents}} {{dependentsLabel}}, this concerns us.\n\nYour family needs protection right now. Our AI has your personalised plans ready:\n• Life cover for your family's future\n• Health cover for unexpected emergencies\n\n👉 Urgent: Protect your family now: {{baseUrl}}/calculator?segment=inactive\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: We noticed you're away. {{dependents}} {{dependentsLabel}} need protection: {{baseUrl}}/calculator?segment=inactive Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nWe noticed you haven't visited — with {{dependents}} {{dependentsLabel}}, this concerns us.\n\nYour family needs protection now.\n\n👉 {{baseUrl}}/calculator?segment=inactive\n\nTeam SaarthiAI 🛡️"
+      },
+      "partial_gap_life": {
+        "email": {
+          "subject": "{{firstName}}, your health cover is great — now add life protection",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou have health cover — smart! But your life cover is still missing for your {{dependents}} {{dependentsLabel}}.\n\nWe missed you last week. Our AI has been keeping your life cover option open for this exact moment.\n\n👉 Complete your family protection: {{baseUrl}}/calculator?category=life\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: Missed you! Life cover still missing for {{dependents}} {{dependentsLabel}}: {{baseUrl}}/calculator?category=life Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nHealth cover ✓ Life cover still missing for your {{dependents}} {{dependentsLabel}}.\n\nWe've been keeping this option open for you.\n\n👉 {{baseUrl}}/calculator?category=life\n\nTeam SaarthiAI 🛡️"
+      },
+      "partial_gap_health": {
+        "email": {
+          "subject": "{{firstName}}, your life cover is set — remember your health",
+          "body": "Namaste {{firstName}}! 🙏\n\nYou have life cover — that's fantastic! But health is still your gap.\n\nWe noticed you're away. Our AI has your health plan ready to fill this critical gap.\n\n👉 Health cover again: {{baseUrl}}/calculator?category=health\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: Life cover set, health gap open. Close it now: {{baseUrl}}/calculator?category=health Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nLife cover — fantastic! But health is still your gap.\n\nWe have your health plan ready.\n\n👉 {{baseUrl}}/calculator?category=health\n\nTeam SaarthiAI 🛡️"
+      },
+      "covered": {
+        "email": {
+          "subject": "{{firstName}}, good to see you back! Quick optimization check",
+          "body": "Namaste {{firstName}}! 🙏\n\nWelcome back! You're covered — excellent!\n\nSince you last visited, we've updated recommendations based on latest market data.\n\nOur AI can show you if there are better options or if your current plan still fits perfectly.\n\n👉 Recheck your coverage: {{baseUrl}}/chat\n\nTeam SaarthiAI"
+        },
+        "sms": "SAARTHI AI: Welcome back! Updated recommendations ready: {{baseUrl}}/chat Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nWelcome back! You're covered.\n\nUpdated recommendations based on latest market data.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI"
+      },
+      "young_unprotected": {
+        "email": {
+          "subject": "{{firstName}}, missed you? Let's start your protection plan",
+          "body": "Namaste {{firstName}}! 🙏\n\nWe missed you on your journey! You're young and healthy — perfect timing to start.\n\nOur AI has a starter protection plan that's affordable and comprehensive:\n• ₹50L term cover @ ₹290/month\n• No medical tests\n• Zero commitment to purchase\n\n👉 Your plan is waiting: {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: Missed you! ₹50L cover from ₹290/mo — no medical tests: {{baseUrl}}/ Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nMissed you! You're young and healthy — perfect start.\n\n₹50L cover @ ₹290/month. No tests. Zero commitment.\n\n👉 {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+      }
+    },
+
+    "productInterest": {
+      "life": {
+        "email": {
+          "subject": "{{firstName}}, {{productName}} fits your profile",
+          "body": "Namaste {{firstName}}! 🙏\n\nBased on your profile and interests, our AI has a personalized recommendation for {{productName}}.\n\n{{productName}} provides:\n• Tailored benefits for your situation\n• Optimized coverage levels\n• Competitive pricing\n\n👉 Your personalized plan: {{baseUrl}}/chat\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: {{productName}} — personalised plan ready for you: {{baseUrl}}/chat Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\n{{productName}} — our AI has a personalised plan for you.\n\nTailored benefits, optimised coverage, competitive pricing.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI 🛡️"
+      },
+      "health": {
+        "email": {
+          "subject": "{{firstName}}, {{productName}} fits your profile",
+          "body": "Namaste {{firstName}}! 🙏\n\nBased on your profile and interests, our AI has a personalized recommendation for {{productName}}.\n\n{{productName}} provides:\n• Tailored benefits for your situation\n• Optimized coverage levels\n• Competitive pricing\n\n👉 Your personalized plan: {{baseUrl}}/chat\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: {{productName}} — personalised plan ready for you: {{baseUrl}}/chat Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\n{{productName}} — our AI has a personalised plan for you.\n\nTailored benefits, optimised coverage, competitive pricing.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI 🛡️"
+      },
+      "newParent_life": {
+        "email": {
+          "subject": "{{firstName}}, congratulations! Your new baby deserves term life protection",
+          "body": "Namaste {{firstName}}! 🙏\n\nCongratulations on your new baby! 🎉\n\nYou've been showing interest in Term Life Insurance — perfect timing!\n\nFor a new parent, this covers:\n• ₹1 Crore protection for your family\n• Education fund planning\n• Mortgage protection\n• Peace of mind for decades to come\n\nOur AI has sized the perfect plan for a {{dependents}}-dependent household.\n\n👉 Your parent protection plan: {{baseUrl}}/calculator?category=life&newparent=true\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: Congrats on baby! ₹1Cr term life plan ready: {{baseUrl}}/calculator?category=life&newparent=true Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nCongratulations on your new baby! 🎉\n\nTerm life — perfect timing:\n• ₹1 Crore protection\n• Education fund\n• Mortgage protection\n\n👉 {{baseUrl}}/calculator?category=life&newparent=true\n\nTeam SaarthiAI 🛡️"
+      },
+      "newlyMarried_life": {
+        "email": {
+          "subject": "{{firstName}}, joint life cover for your marriage",
+          "body": "Namaste {{firstName}}! 🙏\n\nYour marriage is beautiful, and protecting it financially is crucial.\n\nFor a married couple, joint term life insurance:\n• Covers both spouses under one policy\n• Lower combined premiums vs. separate policies\n• Simplifies beneficiary designations\n• Builds shared financial security\n\nOur AI has created a couple-specific plan.\n\n👉 Your marital protection plan: {{baseUrl}}/calculator?family=married\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: Joint life cover for your marriage. Couple plan ready: {{baseUrl}}/calculator?family=married Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nMarriage = joint protection time.\n\nJoint term life:\n• Both spouses, one policy\n• Lower combined premiums\n• Shared financial security\n\n👉 {{baseUrl}}/calculator?family=married\n\nTeam SaarthiAI 🛡️"
+      },
+      "newHomeowner_life": {
+        "email": {
+          "subject": "{{firstName}}, protect your new home and family",
+          "body": "Namaste {{firstName}}! 🙏\n\nCongratulations on your home purchase! 🏡\n\nWith your new home comes new responsibilities and protection needs.\n\nTerm Life Insurance is crucial for:\n• Mortgage protection — pay off loan if you pass\n• Home equity protection\n• Family financial security\n• Future education funding\n\nOur AI has sized the perfect coverage for your situation.\n\n👉 Home & family protection: {{baseUrl}}/calculator?category=life&newhome=true\n\nTeam SaarthiAI 🛡️"
+        },
+        "sms": "SAARTHI AI: New home = new protection. Mortgage cover ready: {{baseUrl}}/calculator?category=life&newhome=true Reply STOP",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nCongratulations on your new home! 🏡\n\nNew home = new protection needs:\n• Mortgage protection\n• Family security\n• Education funding\n\n👉 {{baseUrl}}/calculator?category=life&newhome=true\n\nTeam SaarthiAI 🛡️"
+      }
+    },
+
+    "scrollDepth": {
+      "email": {
+        "subject": "{{firstName}}, you explored a lot — your AI summary is ready",
+        "body": "Namaste {{firstName}}! 🙏\n\nYou just did a thorough exploration of SaarthiAI — and our AI was watching every scroll. 👁️\n\nBased on what you explored, here's your personalised summary:\n\n🔍 YOUR EXPLORATION INSIGHTS:\n• You clearly want comprehensive coverage\n• You're comparing multiple plan types\n• You care about value, not just price\n\n🤖 AI VERDICT:\nYou're an informed buyer. Here's what we recommend — a bundled approach:\n✅ Term Life (₹1Cr cover)\n✅ Health Top-Up (fills gaps)\n✅ One-time AI consultation (free)\n\n👉 Get your bundled quote: {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+      }
+    },
+
+    "timeSpent": {
+      "email": {
+        "subject": "{{firstName}}, 3 mins of research — you deserve our best recommendation",
+        "body": "Namaste {{firstName}}! 🙏\n\nYou've spent quality time researching on SaarthiAI today — and that means you're serious about protecting your family.\n\nWe respect that. So here's our BEST recommendation, no filters:\n\n🏆 TOP PICK FOR YOUR PROFILE:\n\n1️⃣ Term Life — ₹1 Crore cover @ ₹490/month\n   Best for: Family income protection\n\n2️⃣ Health Top-Up — ₹10 Lakh top-up @ ₹299/month\n   Best for: Filling hospitalisation gaps\n\n3️⃣ Critical Illness — Lump sum on diagnosis\n   Best for: Cancer, heart attack, stroke cover\n\n💡 Combined monthly cost: Under ₹1,200\n💡 Combined coverage: ₹1.1 Crore+\n\n👉 Lock these in now: {{baseUrl}}/\n\nTeam SaarthiAI 🛡️"
+      }
+    },
+
+    "dashboard": {
+      "sms": [
+        "SAARTHI AI ALERT: Coverage gap detected! Medical costs rising 14% p.a. Top-Up plan ready: {{baseUrl}}/ Reply STOP",
+        "SAARTHI AI: Protection Score updated! 3 critical gaps found. View: {{baseUrl}}/ Reply STOP",
+        "SAARTHI AI URGENT: Health cover shortfall! 1 hospitalisation = Rs5-15L. Plan ready: {{baseUrl}}/calculator Reply STOP",
+        "SAARTHI AI: Smart Top-Up boosts protection 40%: {{baseUrl}}/ Reply STOP",
+        "SAARTHI AI: Rs1Cr term cover from Rs490/mo. Free analysis: {{baseUrl}}/chat Reply STOP",
+        "SAARTHI AI: Medical inflation 14% pa. Coverage analysis ready: {{baseUrl}}/chat Reply STOP"
+      ],
+      "whatsapp": [
+        "🛡️ *SAARTHI AI — PROTECTION ALERT*\n\nNamaste! 🙏\n\nOur AI ran a *full risk analysis* on your profile.\n\n🔴 Coverage Gap Detected\n📈 Term life premiums rising with age\n\n✅ *Term Life Plan* — ₹1 Crore from ₹490/month\n\n🔗 {{baseUrl}}/\n\n_SaarthiAI — Built for Bharat_ 🇮🇳",
+        "📊 *YOUR FINANCIAL HEALTH SCORE*\n\n⚡ 3 critical gaps found\n💸 Medical inflation: *14% per year*\n🏥 1 hospitalisation = ₹5–15 Lakhs+\n\n🩺 Health Top-Up Plan ready.\n\n🔗 {{baseUrl}}/\n\n_SaarthiAI — Your Family Deserves the Best_ ❤️",
+        "🚨 *EXCLUSIVE OPPORTUNITY DETECTED*\n\n📈 Coverage boost up to *40%*\n💰 No major change in monthly cost\n\n💼 Explore now:\n🔗 {{baseUrl}}/\n\n_SaarthiAI — Smarter Decisions._ 🛡️",
+        "⏰ *COVERAGE REVIEW REMINDER*\n\n🏥 Medical inflation: *14% annually*\n🔢 80% of Indians are *underinsured*\n\n✅ Top 3 enhancement options waiting\n\n🔗 {{baseUrl}}/\n\n_SaarthiAI — Always Protecting._ 👁️",
+        "🎉 *LIFE EVENT DETECTED BY AI*\n\n🏠 Home Loan Protection\n👨‍👩‍👧 Term Life\n❤️ Health Floater\n🎓 Child ULIP\n\n✅ Compare 50+ top Indian insurers\n\n🔗 {{baseUrl}}/\n\n_SaarthiAI — Har Pal Saath._ 🙏",
+        "🌅 *RETIREMENT PLANNING ALERT*\n\n📉 Only 12% Indians have pension\n💸 Inflation erodes savings 6% p.a.\n\n🌟 NPS + Annuity plans ready for you.\n\n🔗 {{baseUrl}}/\n\n_SaarthiAI — Aapka Kal Surakshit._ 🇮🇳"
+      ]
+    },
+
+    "lifeEvent": {
+      "new_baby": {
+        "email": {
+          "subject": "{{firstName}}, protect your growing family",
+          "html": "<div style=\"font-family:sans-serif;max-width:600px;margin:auto;padding:24px;background:#f9f9f9;border-radius:12px\"><img src=\"https://i.ibb.co/DywMwv9/Saarthie-1-removebg-preview.png\" width=\"48\" /><h2 style=\"color:#0B1F4B\">Congratulations on your new baby, {{firstName}}! 🎉</h2><p style=\"color:#444\">A new baby is a beautiful milestone — and the perfect time to secure their future.</p><ul style=\"color:#444\"><li><strong>Child ULIP Plan</strong> — Build education corpus</li><li><strong>Term Life Insurance</strong> — Protect your family income</li><li><strong>Maternity & Newborn Plan</strong> — Cover medical expenses</li></ul><a href=\"{{baseUrl}}/chat\" style=\"display:inline-block;margin-top:16px;background:#FF6B00;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold\">Chat with SaarthiAI →</a><p style=\"color:#999;font-size:12px;margin-top:24px\">SaarthiAI • DPDP 2023 Compliant</p></div>"
+        },
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nCongratulations on your new baby! 🎉\n\nNow's the perfect time to:\n• Secure term life cover\n• Start child education planning\n\nOur AI has plans ready for your growing family.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI 🛡️"
+      },
+      "marriage": {
+        "email": {
+          "subject": "{{firstName}}, plan your future together",
+          "html": "<div style=\"font-family:sans-serif;max-width:600px;margin:auto;padding:24px;background:#f9f9f9;border-radius:12px\"><img src=\"https://i.ibb.co/DywMwv9/Saarthie-1-removebg-preview.png\" width=\"48\" /><h2 style=\"color:#0B1F4B\">Congratulations on your upcoming wedding, {{firstName}}! 💍</h2><p style=\"color:#444\">Marriage is a new beginning — secure your journey together.</p><ul style=\"color:#444\"><li><strong>Term Life Insurance</strong> — Protect your partner</li><li><strong>Health Insurance</strong> — Family floater plan</li></ul><a href=\"{{baseUrl}}/chat\" style=\"display:inline-block;margin-top:16px;background:#FF6B00;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold\">Chat with SaarthiAI →</a><p style=\"color:#999;font-size:12px;margin-top:24px\">SaarthiAI • DPDP 2023 Compliant</p></div>"
+        },
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nCongratulations on your marriage! 💍\n\nPerfect time for:\n• Joint term life cover\n• Family floater health plan\n\nOur AI has a couple-specific plan.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI 🛡️"
+      },
+      "home_purchase": {
+        "email": {
+          "subject": "{{firstName}}, protect your new home and family",
+          "html": "<div style=\"font-family:sans-serif;max-width:600px;margin:auto;padding:24px;background:#f9f9f9;border-radius:12px\"><img src=\"https://i.ibb.co/DywMwv9/Saarthie-1-removebg-preview.png\" width=\"48\" /><h2 style=\"color:#0B1F4B\">Congratulations on your new home, {{firstName}}! 🏡</h2><p style=\"color:#444\">A new home is a big milestone — protect it and your family.</p><ul style=\"color:#444\"><li><strong>Term Life Insurance</strong> — Mortgage protection</li><li><strong>Health Insurance</strong> — Family coverage</li></ul><a href=\"{{baseUrl}}/chat\" style=\"display:inline-block;margin-top:16px;background:#FF6B00;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold\">Chat with SaarthiAI →</a><p style=\"color:#999;font-size:12px;margin-top:24px\">SaarthiAI • DPDP 2023 Compliant</p></div>"
+        },
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nCongratulations on your new home! 🏡\n\nNew home = new protection:\n• Mortgage protection\n• Family security\n\nOur AI has plans ready.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI 🛡️"
+      },
+      "default": {
+        "email": {
+          "subject": "{{firstName}}, personalised insurance advice for you",
+          "html": "<div style=\"font-family:sans-serif;max-width:600px;margin:auto;padding:24px;background:#f9f9f9;border-radius:12px\"><img src=\"https://i.ibb.co/DywMwv9/Saarthie-1-removebg-preview.png\" width=\"48\" /><h2 style=\"color:#0B1F4B\">Hi {{firstName}}! SaarthiAI has recommendations for you</h2><p style=\"color:#444\">Based on your recent life update — <strong>{{eventLabel}}</strong> — we have personalized plans for you.</p><a href=\"{{baseUrl}}/chat\" style=\"display:inline-block;margin-top:16px;background:#FF6B00;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold\">Chat with SaarthiAI →</a><p style=\"color:#999;font-size:12px;margin-top:24px\">SaarthiAI • DPDP 2023 Compliant</p></div>"
+        },
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nBased on your recent update, our AI has personalised plans for you.\n\n👉 {{baseUrl}}/chat\n\nTeam SaarthiAI 🛡️"
+      }
+    },
+
+    "claimUpdate": {
+      "submitted": {
+        "email": {
+          "subject": "Claim #{{claimId}} — Status: Submitted",
+          "html": "<div style=\"font-family:sans-serif;max-width:600px;margin:auto;padding:24px;background:#f9f9f9;border-radius:12px\"><img src=\"https://i.ibb.co/DywMwv9/Saarthie-1-removebg-preview.png\" width=\"48\" /><h2 style=\"color:#0B1F4B\">Your claim has been submitted</h2><p style=\"color:#444\">Hi {{firstName}},</p><p style=\"color:#444\">Your claim <strong>#{{claimId}}</strong> has been <strong style=\"color:#FF6B00\">submitted</strong> and is now in our system.</p><p style=\"color:#444\">We'll notify you as it progresses through review.</p><a href=\"{{baseUrl}}/claims\" style=\"display:inline-block;margin-top:16px;background:#FF6B00;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold\">View Claim →</a><p style=\"color:#999;font-size:12px;margin-top:24px\">SaarthiAI • DPDP 2023 Compliant</p></div>"
+        },
+        "sms": "SAARTHI AI: Claim #{{claimId}} submitted successfully. Track progress: {{baseUrl}}/claims",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nClaim #{{claimId}} has been submitted.\nWe'll notify you as it progresses.\n\n👉 {{baseUrl}}/claims"
+      },
+      "under_review": {
+        "email": {
+          "subject": "Claim #{{claimId}} — Status: Under Review",
+          "html": "<div style=\"font-family:sans-serif;max-width:600px;margin:auto;padding:24px;background:#f9f9f9;border-radius:12px\"><img src=\"https://i.ibb.co/DywMwv9/Saarthie-1-removebg-preview.png\" width=\"48\" /><h2 style=\"color:#0B1F4B\">Your claim is under review</h2><p style=\"color:#444\">Hi {{firstName}},</p><p style=\"color:#444\">Your claim <strong>#{{claimId}}</strong> is now <strong style=\"color:#FF6B00\">under review</strong>.</p><p style=\"color:#444\">Our team is evaluating your documents. Typical review takes 3-5 business days.</p><a href=\"{{baseUrl}}/claims\" style=\"display:inline-block;margin-top:16px;background:#FF6B00;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold\">View Claim →</a><p style=\"color:#999;font-size:12px;margin-top:24px\">SaarthiAI • DPDP 2023 Compliant</p></div>"
+        },
+        "sms": "SAARTHI AI: Claim #{{claimId}} under review. Expected: 3-5 days: {{baseUrl}}/claims",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nClaim #{{claimId}} is now under review.\nExpected: 3-5 business days.\n\n👉 {{baseUrl}}/claims"
+      },
+      "approved": {
+        "email": {
+          "subject": "Claim #{{claimId}} — Status: Approved ✅",
+          "html": "<div style=\"font-family:sans-serif;max-width:600px;margin:auto;padding:24px;background:#f9f9f9;border-radius:12px\"><img src=\"https://i.ibb.co/DywMwv9/Saarthie-1-removebg-preview.png\" width=\"48\" /><h2 style=\"color:#0B1F4B\">Your claim has been approved! 🎉</h2><p style=\"color:#444\">Hi {{firstName}},</p><p style=\"color:#444\">Great news! Your claim <strong>#{{claimId}}</strong> has been <strong style=\"color:#22c55e\">approved</strong>.</p><p style=\"color:#444\">The settlement will be processed within 7 business days. Check your dashboard for payment details.</p><a href=\"{{baseUrl}}/claims\" style=\"display:inline-block;margin-top:16px;background:#FF6B00;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold\">View Claim →</a><p style=\"color:#999;font-size:12px;margin-top:24px\">SaarthiAI • DPDP 2023 Compliant</p></div>"
+        },
+        "sms": "SAARTHI AI: Claim #{{claimId}} APPROVED! Settlement in 7 days: {{baseUrl}}/claims",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\n🎉 Claim #{{claimId}} APPROVED!\n\nSettlement within 7 business days.\n\n👉 {{baseUrl}}/claims"
+      },
+      "rejected": {
+        "email": {
+          "subject": "Claim #{{claimId}} — Status: Rejected",
+          "html": "<div style=\"font-family:sans-serif;max-width:600px;margin:auto;padding:24px;background:#f9f9f9;border-radius:12px\"><img src=\"https://i.ibb.co/DywMwv9/Saarthie-1-removebg-preview.png\" width=\"48\" /><h2 style=\"color:#0B1F4B\">Claim update</h2><p style=\"color:#444\">Hi {{firstName}},</p><p style=\"color:#444\">Your claim <strong>#{{claimId}</strong> has been <strong style=\"color:#ef4444\">rejected</strong>.</p><p style=\"color:#444\">We understand this is disappointing. Please reach out to our support team or chat with SaarthiAI to understand the next steps.</p><a href=\"{{baseUrl}}/claims\" style=\"display:inline-block;margin-top:16px;background:#FF6B00;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold\">View Details →</a><p style=\"color:#999;font-size:12px;margin-top:24px\">SaarthiAI • DPDP 2023 Compliant</p></div>"
+        },
+        "sms": "SAARTHI AI: Claim #{{claimId}} rejected. Contact support or view details: {{baseUrl}}/claims",
+        "whatsapp": "Namaste {{firstName}}! 🙏\n\nClaim #{{claimId}} was rejected.\nPlease contact support or check details:\n\n👉 {{baseUrl}}/claims"
+      }
+    }
+  },
+
+  "banners": {
+    "family_unprotected": {
+      "title": "Your family has no cover",
+      "body": "With {{dependents}} {{dependentsLabel}} and zero active policies, this is the highest-risk gap our AI flags.",
+      "cta": "Protect your family now",
+      "url": "/calculator?segment=urgent",
+      "color": "border-sindoor/40 bg-sindoor/5"
+    },
+    "partial_gap_life": {
+      "title": "Life cover missing",
+      "body": "You have health cover but no term life. Your {{dependents}} {{dependentsLabel}} need financial protection.",
+      "cta": "Add life cover",
+      "url": "/calculator?category=life",
+      "color": "border-diya/40 bg-diya/5"
+    },
+    "partial_gap_health": {
+      "title": "Health cover still open",
+      "body": "Your life cover is set. A single hospitalisation averages ₹3–15L — health cover closes this gap.",
+      "cta": "Add health cover",
+      "url": "/calculator?category=health",
+      "color": "border-diya/40 bg-diya/5"
+    },
+    "covered": {
+      "title": "Your coverage is solid",
+      "body": "Has anything changed since you bought your policy? Income, dependents, or a big purchase can shift your needs.",
+      "cta": "Review my coverage",
+      "url": "/chat",
+      "color": "border-green-400/40 bg-green-50"
+    },
+    "young_unprotected": {
+      "title": "Lock in low premiums",
+      "body": "You're young and healthy — the best time to start. Premiums only go up with age.",
+      "cta": "See starter plans",
+      "url": "/",
+      "color": "border-diya/40 bg-diya/5"
+    }
+  }
+}

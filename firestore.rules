@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper: admin / agent / customer roles from auth token custom claims ──
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function hasRole(role) {
+      return isSignedIn() && request.auth.token.role == role;
+    }
+
+    // ── User profiles ─────────────────────────────────────────────────────
+    match /users/{uid} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid
+                         || hasRole('admin') || hasRole('agent');
+      allow create: if isSignedIn() && request.auth.uid == uid;
+
+      // Premium quotes a user saved from the calculator — private to the user
+      match /quotes/{id} {
+        allow read, write: if request.auth.uid == uid
+                           || hasRole('admin');
+      }
+    }
+
+    // ── Product catalog (public mirror of src/data/insuranceProducts.json) ──
+    match /products/{id} {
+      allow read: if true;
+      allow write: if hasRole('admin');
+    }
+
+    // ── Claims ────────────────────────────────────────────────────────────
+    match /claims/{id} {
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid;
+      allow read, update: if request.auth.uid == resource.data.uid
+                          || hasRole('admin') || hasRole('agent');
+      allow delete: if hasRole('admin');
+    }
+
+    // ── Chats (per-user subcollection) ────────────────────────────────────
+    match /chats/{uid}/messages/{msgId} {
+      allow read, write: if request.auth.uid == uid
+                         || hasRole('admin');
+    }
+
+    // ── App-level collections ─────────────────────────────────────────────
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if hasRole('admin');
+    }
+    match /recommendations/{uid} {
+      allow read, write: if request.auth.uid == uid || hasRole('admin');
+    }
+    match /consentAudit/{id} {
+      allow create: if isSignedIn();
+      allow read: if hasRole('admin');
+    }
+    match /behaviorLogs/{id} {
+      allow create: if isSignedIn();
+      allow read: if hasRole('admin');
+    }
+    match /auditLog/{id} {
+      allow create: if isSignedIn();
+      allow read: if hasRole('admin');
+    }
+    match /whatsappLogs/{id} {
+      allow read: if hasRole('admin');
+    }
+  }
+}

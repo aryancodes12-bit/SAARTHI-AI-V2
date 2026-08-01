@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ── Saarthi palette (named for Indian cultural referents) ── */
+  --raat: #12172B;     /* night sky */
+  --raat-light: #1c2440;
+  --raat-dark: #0a0d1a;
+  --diya: #F2A93B;     /* lamp flame / marigold gold */
+  --diya-hover: #d9972f;
+  --diya-light: #f7c268;
+  --dhoop: #F7F2E6;    /* sunlit sand */
+  --megh: #7C8598;     /* monsoon cloud */
+  --sindoor: #8C2F2F;  /* vermilion — alerts only */
+  --safed: #FFFFFF;    /* card surfaces on light mode only */
+
+  /* ── Legacy aliases (repointed to the new palette) ── */
+  --navy: var(--raat);
+  --navy-light: var(--raat-light);
+  --navy-dark: var(--raat-dark);
+  --orange: var(--diya);
+  --orange-hover: var(--diya-hover);
+  --orange-light: var(--diya-light);
+
+  --background: 42 52% 93%;
+  --foreground: 228 41% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 228 41% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 228 41% 12%;
+  --primary: 36 88% 59%;
+  --primary-foreground: 228 41% 12%;
+  --secondary: 42 40% 88%;
+  --secondary-foreground: 228 41% 20%;
+  --muted: 42 52% 90%;
+  --muted-foreground: 221 12% 54%;
+  --accent: 42 40% 88%;
+  --accent-foreground: 228 41% 12%;
+  --destructive: 0 50% 37%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 40 20% 84%;
+  --input: 40 20% 76%;
+  --ring: 36 88% 59%;
+  --chart-1: 36 88% 59%;
+  --chart-2: 228 41% 30%;
+  --chart-3: 42 52% 80%;
+  --chart-4: 221 12% 54%;
+  --chart-5: 0 50% 37%;
+  --radius: 0.5rem;
+  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+}
+
+.dark {
+  --background: 228 41% 9%;
+  --foreground: 42 52% 90%;
+  --card: 228 41% 11%;
+  --card-foreground: 42 52% 90%;
+  --popover: 228 41% 13%;
+  --popover-foreground: 42 52% 90%;
+  --primary: 36 88% 59%;
+  --primary-foreground: 228 41% 9%;
+  --secondary: 228 41% 16%;
+  --secondary-foreground: 42 52% 85%;
+  --muted: 228 41% 14%;
+  --muted-foreground: 221 12% 62%;
+  --accent: 228 41% 16%;
+  --accent-foreground: 42 52% 85%;
+  --destructive: 0 50% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 228 41% 18%;
+  --input: 228 41% 22%;
+  --ring: 36 88% 59%;
+  --chart-1: 36 88% 59%;
+  --chart-2: 228 41% 45%;
+  --chart-3: 42 52% 35%;
+  --chart-4: 221 12% 54%;
+  --chart-5: 0 50% 45%;
+
+  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F7F2E6;
+  color: #12172B;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Instrument Serif italic — hero thesis lines & section openers only */
+.font-display {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* The Path: gold trail drawing itself up to "now" (used by JourneyPath) */
+.path-draw {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: var(--traveled, 100);
+  animation: pathDraw 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes pathDraw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: var(--traveled, 100);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F2E6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d3c5;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7C8598;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Glass morphism effect - Light */
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Glass morphism effect - Dark */
+.glass-dark {
+  background: rgba(18, 23, 43, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--diya) 0%, var(--diya-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-navy {
+  background: linear-gradient(135deg, var(--raat) 0%, #3a5c9f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover lift effect */
+.card-lift {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(18, 23, 43, 0.12), 0 10px 10px rgba(18, 23, 43, 0.08);
+}
+
+/* Button press effect */
+.btn-press {
+  transition: transform 0.1s ease-in-out;
+}
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* Premium Gradient Button */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--diya) 0%, var(--diya-light) 100%);
+  color: var(--raat);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(242, 169, 59, 0.3);
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, var(--diya-hover) 0%, var(--diya) 100%);
+  box-shadow: 0 6px 20px rgba(242, 169, 59, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #ece5d3 25%, #e2d9c2 50%, #ece5d3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Focus rings */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--diya);
+  outline-offset: 2px;
+}
+
+/* Remove default focus outline */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+/* Improve text rendering */
+body {
+  text-rendering: optimizeLegibility;
+}
+
+/* Selection color */
+::selection {
+  background: var(--raat);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--raat);
+  color: white;
+}
+
+/* Disable text selection on UI elements */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}

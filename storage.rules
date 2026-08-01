@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Public product/logo assets
+    match /products/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.role == 'admin';
+    }
+
+    // Claim supporting documents — uploaded by the owner, read by the claim
+    // owner and admins/agents
+    match /claims/{claimId}/{file} {
+      allow read: if request.auth != null
+                  && (resource.metadata.uid == request.auth.uid
+                      || request.auth.token.role in ['admin', 'agent']);
+      allow write: if request.auth != null
+                   && request.resource.metadata.customMetadata.uid == request.auth.uid;
+    }
+  }
+}
