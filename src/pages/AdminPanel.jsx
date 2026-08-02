@@ -1,7 +1,7 @@
 // src/pages/AdminPanel.jsx
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Shield, Users, MessageCircle, Zap, LogOut, RefreshCw, Send, Database, FileText, Download, Paperclip } from 'lucide-react'
+import { Shield, Users, MessageCircle, Zap, LogOut, RefreshCw, Send, Database, FileText, Download, Paperclip, BarChart3 } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { logOut } from '../firebase/auth'
 import { getAllUsers, getChatHistory, getAllPolicies, deletePolicy, deletePolicies, deleteAllPolicies } from '../firebase/firestore'
@@ -9,23 +9,26 @@ import { getSMSLogs, sendRecommendationSMS } from '../utils/smsSender'
 import { doc, setDoc, updateDoc, serverTimestamp, collection, getDocs, orderBy, query } from 'firebase/firestore'
 import { db } from '../firebase/config'
 import { sendWhatsApp, sendSMS, logNotification } from '../utils/notificationService'
+import { computeUserStatus } from '../ai/userStatus'
 
 // SEED_PLANS moved to firestore.js
 
-// ─── Intent Score ─────────────────────────────────────────────────────────────
-function calcIntentScore(user) {
-  const uid = user.id || user.uid || 'x'
-  let seed = 0
-  for (let i = 0; i < uid.length; i++) seed = (seed * 31 + uid.charCodeAt(i)) >>> 0
-  const pseudoRand = (seed % 1000) / 1000
+// ─── Intent Score (real behavior data) ───────────────────────────────────────
+function calcIntentScore(user, behaviorLogs = []) {
+  const userLogs = behaviorLogs.filter(l => l.uid === user.id)
+  const pageViews = userLogs.filter(l => l.event?.type === 'PAGE_VIEW').length
+  const productViews = userLogs.filter(l => l.event?.type === 'PRODUCT_VIEW').length
+  const totalTimeMin = userLogs.reduce((sum, l) => sum + (l.event?.seconds || 0), 0) / 60
+
+  const engagementScore = Math.min(pageViews * 3, 20)
+    + Math.min(productViews * 6, 24)
+    + Math.min(Math.floor(totalTimeMin), 15)
+
   const lifeEventBonus = Math.min((user.lifeEvents?.length || 0) * 9, 27)
   const consentBonus = user.consentGiven ? 8 : 0
   const savedBonus = Math.min((user.savedPlans?.length || 0) * 5, 10)
-  const createdAt = user.createdAt?.toDate?.() || new Date()
-  const daysSince = Math.floor((Date.now() - createdAt) / 86400000)
-  const activityBonus = Math.min(Math.floor(daysSince / 3), 12)
-  const base = 38 + Math.floor(pseudoRand * 34)
-  return Math.min(base + lifeEventBonus + consentBonus + savedBonus + activityBonus, 97)
+
+  return Math.min(engagementScore + lifeEventBonus + consentBonus + savedBonus, 97)
 }
 
 function IntentBadge({ score }) {
@@ -46,18 +49,37 @@ function IntentBadge({ score }) {
   )
 }
 
+const SEGMENT_META = {
+  young_unprotected:    { bg: 'bg-sindoor/10', text: 'text-sindoor', label: 'Young Unprotected' },
+  family_unprotected:   { bg: 'bg-diya/10',   text: 'text-diya',   label: 'Family Unprotected' },
+  partial_gap_life:     { bg: 'bg-diya/10',   text: 'text-diya',   label: 'Gap: Life' },
+  partial_gap_health:   { bg: 'bg-purple-50', text: 'text-purple-600', label: 'Gap: Health' },
+  covered:              { bg: 'bg-green-50',  text: 'text-green-600', label: 'Covered' },
+}
+
+function SegmentBadge({ segment }) {
+  const meta = SEGMENT_META[segment] || SEGMENT_META.covered
+  return (
+    <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${meta.bg} ${meta.text}`}>
+      {meta.label}
+    </span>
+  )
+}
+
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function AdminPanel() {
   const navigate = useNavigate()
   const { userProfile } = useAuth()
 
-  const [activeTab, setActiveTab] = useState('users')
+  const [activeTab, setActiveTab] = useState('overview')
   const [users, setUsers] = useState([])
   const [chatLogs, setChatLogs] = useState([])
   const [lifeEvents, setLifeEvents] = useState([])
   const [smsLogs, setSmsLogs] = useState([])
   const [policies, setPolicies] = useState([])
   const [claims, setClaims] = useState([])
+  const [behaviorLogs, setBehaviorLogs] = useState([])
+  const [claimFilter, setClaimFilter] = useState('all')
   const [selectedPolicyIds, setSelectedPolicyIds] = useState([])
   const [loading, setLoading] = useState(true)
   const [syncing, setSyncing] = useState(false)
@@ -256,6 +278,15 @@ export default function AdminPanel() {
       logs.sort((a, b) => (b.timestamp?.toDate?.() || 0) - (a.timestamp?.toDate?.() || 0))
       setChatLogs(logs)
       setSmsLogs(getSMSLogs())
+
+      // Fetch behavior logs for real intent scoring
+      try {
+        const behaviorSnap = await getDocs(collection(db, 'behaviorLogs'))
+        setBehaviorLogs(behaviorSnap.docs.map(d => ({ id: d.id, ...d.data() })))
+      } catch (err) {
+        console.error('Behavior logs load error:', err)
+        setBehaviorLogs([])
+      }
     } catch (err) {
       console.error('Admin load error:', err)
     } finally {
@@ -275,6 +306,7 @@ export default function AdminPanel() {
   }
 
   const TABS = [
+    { id: 'overview', label: 'Overview',      icon: BarChart3,    count: users.length },
     { id: 'users',    label: 'Users',            icon: Users,       count: users.length },
     { id: 'claims',   label: 'Claims',           icon: FileText,    count: claims.length },
     { id: 'chats',    label: 'Chat Logs',        icon: MessageCircle, count: chatLogs.length },
@@ -333,14 +365,104 @@ export default function AdminPanel() {
           </div>
         ) : (
           <>
+            {/* ── OVERVIEW ── */}
+            {activeTab === 'overview' && (
+              <div className="space-y-4">
+                {/* Stat Cards */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {[
+                    { label: 'Total Users', value: users.length, color: 'bg-raat text-white', icon: '👥' },
+                    { label: 'Claims Filed', value: claims.length, color: 'bg-diya/10 text-diya', icon: '📋' },
+                    { label: 'Products', value: policies.length, color: 'bg-green-50 text-green-600', icon: '📦' },
+                    { label: 'Life Events', value: lifeEvents.length, color: 'bg-purple-50 text-purple-600', icon: '⚡' },
+                  ].map((s, i) => (
+                    <div key={i} className={`${s.color} rounded-xl p-4 text-center shadow-sm`}>
+                      <p className="text-2xl mb-1">{s.icon}</p>
+                      <p className="text-2xl font-bold">{s.value}</p>
+                      <p className="text-xs font-medium opacity-80">{s.label}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Claims by Status */}
+                <div className="bg-white rounded-xl p-4 shadow-sm border border-raat/10">
+                  <h3 className="font-bold text-raat text-sm mb-3">Claims by Status</h3>
+                  <div className="grid grid-cols-4 gap-2">
+                    {['submitted', 'under_review', 'approved', 'rejected'].map(status => {
+                      const count = claims.filter(c => c.status === status).length
+                      const cfg = { submitted: 'bg-diya/10 text-diya', under_review: 'bg-diya/10 text-diya', approved: 'bg-green-50 text-green-600', rejected: 'bg-sindoor/10 text-sindoor' }[status]
+                      return (
+                        <div key={status} className={`${cfg} rounded-lg p-3 text-center`}>
+                          <p className="text-xl font-bold">{count}</p>
+                          <p className="text-[10px] font-semibold uppercase tracking-wider opacity-80">{status.replace('_', ' ')}</p>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                {/* Users by Segment */}
+                <div className="bg-white rounded-xl p-4 shadow-sm border border-raat/10">
+                  <h3 className="font-bold text-raat text-sm mb-3">Users by Segment</h3>
+                  <div className="grid grid-cols-5 gap-2">
+                    {(() => {
+                      const segments = { young_unprotected: 0, family_unprotected: 0, partial_gap_life: 0, partial_gap_health: 0, covered: 0 }
+                      users.forEach(u => {
+                        const status = computeUserStatus(u, u.purchasedPolicies || [], (u.lifeEvents || []).map(e => e.type?.toLowerCase()))
+                        segments[status.segment]++
+                      })
+                      const labels = { young_unprotected: 'Young Unprotected', family_unprotected: 'Family Unprotected', partial_gap_life: 'Gap: Life', partial_gap_health: 'Gap: Health', covered: 'Covered' }
+                      const colors = { young_unprotected: 'bg-sindoor/10 text-sindoor', family_unprotected: 'bg-diya/10 text-diya', partial_gap_life: 'bg-diya/10 text-diya', partial_gap_health: 'bg-purple-50 text-purple-600', covered: 'bg-green-50 text-green-600' }
+                      return Object.entries(segments).map(([key, count]) => (
+                        <div key={key} className={`${colors[key]} rounded-lg p-3 text-center`}>
+                          <p className="text-xl font-bold">{count}</p>
+                          <p className="text-[10px] font-semibold opacity-80">{labels[key]}</p>
+                        </div>
+                      ))
+                    })()}
+                  </div>
+                </div>
+
+                {/* Policies Sold This Month */}
+                <div className="bg-white rounded-xl p-4 shadow-sm border border-raat/10">
+                  <h3 className="font-bold text-raat text-sm mb-3">Policies Sold This Month</h3>
+                  {(() => {
+                    const now = new Date()
+                    const thisMonth = users.reduce((sum, u) => {
+                      const policies = (u.purchasedPolicies || []).filter(p => {
+                        const d = p.purchasedAt?.toDate?.() || (p.purchasedAt ? new Date(p.purchasedAt) : null)
+                        return d && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()
+                      })
+                      return sum + policies.length
+                    }, 0)
+                    return thisMonth === 0
+                      ? <p className="text-megh text-sm text-center py-4">No policies sold this month yet.</p>
+                      : <p className="text-3xl font-bold text-raat text-center py-4">{thisMonth}</p>
+                  })()}
+                </div>
+              </div>
+            )}
+
             {/* ── CLAIMS ── */}
             {activeTab === 'claims' && (
               <div className="space-y-4">
                 <div className="bg-white rounded-xl p-4 shadow-sm border border-raat/10">
-                  <h3 className="font-bold text-raat text-sm flex items-center gap-2">
-                    <FileText size={16} className="text-diya" /> All Customer Claims
-                  </h3>
-                  <p className="text-megh text-xs mt-1">Showing all claims across all users. Click document links to download.</p>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="font-bold text-raat text-sm flex items-center gap-2">
+                        <FileText size={16} className="text-diya" /> All Customer Claims
+                      </h3>
+                      <p className="text-megh text-xs mt-1">Showing all claims across all users. Click document links to download.</p>
+                    </div>
+                    <div className="flex gap-1.5">
+                      {['all', 'submitted', 'under_review', 'approved', 'rejected'].map(s => (
+                        <button key={s} onClick={() => setClaimFilter(s)}
+                          className={`px-3 py-1 rounded-full text-xs font-semibold transition ${claimFilter === s ? 'bg-raat text-white' : 'bg-dhoop text-megh hover:bg-dhoop/70'}`}>
+                          {s === 'all' ? 'All' : s.replace('_', ' ')}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-raat/10 overflow-auto">
                   <table className="w-full text-sm min-w-[900px]">
@@ -352,9 +474,11 @@ export default function AdminPanel() {
                       </tr>
                     </thead>
                     <tbody>
-                      {claims.length === 0
-                        ? <tr><td colSpan={8} className="text-center py-10 text-megh">No claims found.</td></tr>
-                        : claims.map((c, i) => {
+                      {(() => {
+                        const filtered = claimFilter === 'all' ? claims : claims.filter(c => c.status === claimFilter)
+                        return filtered.length === 0
+                          ? <tr><td colSpan={9} className="text-center py-10 text-megh">No claims found.</td></tr>
+                          : filtered.map((c, i) => {
                           const statusCfg = {
                             submitted:    { bg: 'bg-diya/10',   text: 'text-diya' },
                             under_review: { bg: 'bg-diya/10', text: 'text-diya' },
@@ -438,6 +562,7 @@ export default function AdminPanel() {
                             </tr>
                           )
                         })
+                      })()
                       }
                     </tbody>
                   </table>
@@ -451,15 +576,17 @@ export default function AdminPanel() {
                 <table className="w-full text-sm">
                   <thead className="bg-dhoop border-b border-raat/10">
                     <tr>
-                      {['Name', 'Email / Phone', 'Role', 'Consent', 'Intent Score', 'Life Events', 'Joined'].map(h => (
+                      {['Name', 'Email / Phone', 'Role', 'Segment', 'Consent', 'Intent Score', 'Life Events', 'Joined'].map(h => (
                         <th key={h} className="text-left px-4 py-3 text-megh font-semibold">{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {users.length === 0
-                      ? <tr><td colSpan={7} className="text-center py-8 text-megh">No users found</td></tr>
-                      : users.map((u, i) => (
+                      ? <tr><td colSpan={8} className="text-center py-8 text-megh">No users found</td></tr>
+                      : users.map((u, i) => {
+                        const userStatus = computeUserStatus(u, u.purchasedPolicies || [], (u.lifeEvents || []).map(e => e.type?.toLowerCase()))
+                        return (
                         <tr key={u.id} className={`border-b border-dhoop hover:bg-dhoop transition ${i % 2 === 1 ? 'bg-dhoop' : ''}`}>
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2">
@@ -475,12 +602,13 @@ export default function AdminPanel() {
                               {u.role || 'customer'}
                             </span>
                           </td>
+                          <td className="px-4 py-3"><SegmentBadge segment={userStatus.segment} /></td>
                           <td className="px-4 py-3">
                             <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${u.consentGiven ? 'bg-green-100 text-green-600' : 'bg-sindoor/20 text-sindoor'}`}>
                               {u.consentGiven ? '✓ Given' : '✗ Pending'}
                             </span>
                           </td>
-                          <td className="px-4 py-3"><IntentBadge score={calcIntentScore(u)} /></td>
+                          <td className="px-4 py-3"><IntentBadge score={calcIntentScore(u, behaviorLogs)} /></td>
                           <td className="px-4 py-3">
                             {u.lifeEvents?.length > 0
                               ? <div className="flex flex-wrap gap-1">
@@ -492,7 +620,8 @@ export default function AdminPanel() {
                           </td>
                           <td className="px-4 py-3 text-megh text-xs">{u.createdAt?.toDate?.()?.toLocaleDateString('en-IN') || '—'}</td>
                         </tr>
-                      ))
+                        )
+                      })
                     }
                   </tbody>
                 </table>
@@ -637,7 +766,7 @@ export default function AdminPanel() {
                 <div className="bg-white rounded-xl p-4 shadow-sm border border-raat/10 flex items-center justify-between">
                   <div>
                     <h3 className="font-bold text-raat text-sm">📱 SMS Campaign Engine</h3>
-                    <p className="text-megh text-xs">TextBee gateway • Real SMS delivery</p>
+                    <p className="text-megh text-xs">TextBee gateway • <span className="px-1.5 py-0.5 rounded-full bg-diya/10 text-diya font-semibold">Provider: mock</span> (localStorage)</p>
                   </div>
                   <button onClick={handleTestSMS} disabled={sendingTestSMS}
                     className="bg-diya text-raat px-4 py-2 rounded-lg text-sm font-semibold hover:bg-diya-hover transition disabled:opacity-50 flex items-center gap-2">
@@ -665,7 +794,7 @@ export default function AdminPanel() {
                             <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${sms.status === 'sent' ? 'bg-green-100 text-green-700' : 'bg-sindoor/20 text-sindoor'}`}>{sms.status}</span>
                           </div>
                           <p className="text-xs text-raat/80 bg-white p-2 rounded border border-green-100 mb-2 font-mono">{sms.message}</p>
-                          <p className="text-xs text-megh">{new Date(sms.timestamp).toLocaleString('en-IN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' })} • {sms.metadata?.templateType || 'custom'}</p>
+                          <p className="text-xs text-megh">{new Date(sms.timestamp).toLocaleString('en-IN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' })} • {sms.metadata?.templateType || 'custom'} • <span className={`px-1.5 py-0.5 rounded-full font-semibold ${sms.provider === 'real' ? 'bg-green-100 text-green-700' : 'bg-diya/10 text-diya'}`}>{sms.provider || 'mock'}</span></p>
                         </div>
                       ))
                     }

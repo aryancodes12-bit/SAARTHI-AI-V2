@@ -393,7 +393,7 @@ export default function CustomerDashboard() {
                   </div>
                   <div className="text-right flex-shrink-0">
                     <p className="font-mono font-semibold text-raat text-xs">₹{Number(p.premium).toLocaleString('en-IN')}</p>
-                    <button onClick={() => window.open(p.url, '_blank')} className="text-[10px] text-diya-hover font-semibold hover:underline">
+                    <button onClick={() => navigate('/chat', { state: { source: 'product-details', planName: p.name, insurer: p.insurer, category: p.category, premium: p.premium } })} className="text-[10px] text-diya-hover font-semibold hover:underline">
                       Details →
                     </button>
                   </div>

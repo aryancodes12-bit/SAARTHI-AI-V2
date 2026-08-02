@@ -172,7 +172,7 @@ export default function PolicyCompare() {
                       <div className="mt-auto w-full">
                         <p className="text-[10px] text-megh font-semibold uppercase tracking-wider mb-0.5">Premium</p>
                         <p className="text-xl font-bold text-raat">₹{Number(plan.premium).toLocaleString('en-IN')}<span className="text-[10px] text-megh font-normal">/yr</span></p>
-                        <button onClick={() => window.open(plan.url, '_blank')}
+                        <button onClick={() => navigate('/chat', { state: { source: 'product-details', planName: plan.name, insurer: plan.insurer, category: plan.category, premium: plan.premium } })}
                           className={`mt-4 w-full py-2 rounded-xl text-xs font-bold transition-all ${plan.popular ? 'bg-raat text-white' : 'bg-white border border-raat/15 text-raat/80'}`}>
                           View Plan
                         </button>

@@ -47,7 +47,7 @@ export default function JourneyPath({ milestones = [], onSelect, className = '' 
   }
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative pb-14 ${className}`}>
       <div className="relative">
         {/* The chariot trail — faint whole, gold up to now.
             Line sits at 24px from the top of the container. */}

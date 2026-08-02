@@ -73,6 +73,17 @@ export default function ChatAgent() {
       }, 1500)
     }
 
+    // Handle Product Details Redirect Auto-prompt
+    if (location.state?.source === 'product-details' && !hasAutoPrompted.current && user) {
+      hasAutoPrompted.current = true
+      const { planName, insurer, category, premium } = location.state
+      const autoMessage = `Tell me about **${planName}** from **${insurer}**. It's listed at ₹${Number(premium).toLocaleString('en-IN')}. Is this a good fit for me, and how does it compare to similar ${category} plans?`
+
+      setTimeout(() => {
+        sendMessage(autoMessage)
+      }, 1500)
+    }
+
     // Handle Notification Redirect Auto-prompt
     if (location.state?.source === 'notification' && !hasAutoPrompted.current && user) {
       hasAutoPrompted.current = true
